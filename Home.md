@@ -1,6 +1,6 @@
 # Welcome to the m8rscript wiki
 
-## What is m8rscript
+## A new IoT scripting language
 
 As it's name implies, m8rscript is a scripting language which follows C style syntax. But it's much more than that. It's designed to be a system for Internet of Things devices like the ESP8266. In fact right now it runs only on the ESP8266 and the Mac, for debugging purposes. The language allows high level access to the features of IoT platforms: Wifi, Web, sensors, and general purpose computing.
 
