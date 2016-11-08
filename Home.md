@@ -12,6 +12,9 @@ m8rscript is pretty general purpose, it can be used for many things. But it is v
 
 The system comes with a macOS app which is used to write scripts, test them in a built-in simulator and then communicate with ESP8266 devices to upload the scripts and start them running. 
 
+### The Basics
+MaterScript is written in C++11, which works well with the toolchains I'm using. It can run on Mac, using the XCode project file, or ESP8266, using the supplied Makefile. It has a separate Parser class which generates a Program object (which will eventually be serializable). And a separate ExecutionUnit which can execute the Program object. You can include one or both, depending on your footprint requirements. And that's the first tradeoff. MaterScript neither has nor depends on built-in source compilation (e.g., eval()). Perhaps I'll add an optional object that will supply this feature, but it will be optional.
+
 ### Issues
 m8rscript is really small. An empty ESP8266 app takes up 217K of flash and 26K of data. I started with a parser written in Bison. The problem is that Bison is table driven. That makes it super fast but those tables have to go into data memory, 11K worth in the current version. It's possible to put those tables into flash, but doing so would require special accessors to align reads to 4 byte boundaries (a flash memory constraint). And adding those to generated code would be difficult and unmaintainable. So I replaced that with a hand coded recursive decent parser, which uses hardly any data storage other than the stack. 
 
