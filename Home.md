@@ -11,3 +11,21 @@ I wanted to make a new language whose capabilities were tuned to the capabilitie
 m8rscript is pretty general purpose, it can be used for many things. But it is very tuned to the abilities and feature set of the ESP8266. When you flash the firmware onto a new part it comes up in a Smart Config mode where it listens for a special UDP packet telling it the ssid and password of a wifi network. You run an app on an iPhone, Android or laptop to send this packet and the device connects to your network, gives itself a default Bonjour name and you're ready to write scripts. So it assumes your application needs wifi, but not much else.
 
 The system comes with a macOS app which is used to write scripts, test them in a built-in simulator and then communicate with ESP8266 devices to upload the scripts and start them running. 
+
+### Issues
+m8rscript is really small. An empty ESP8266 app takes up 217K of flash and 26K of data. I started with a parser written in Bison. The problem is that Bison is table driven. That makes it super fast but those tables have to go into data memory, 11K worth in the current version. It's possible to put those tables into flash, but doing so would require special accessors to align reads to 4 byte boundaries (a flash memory constraint). And adding those to generated code would be difficult and unmaintainable. So I replaced that with a hand coded recursive decent parser, which uses hardly any data storage other than the stack. 
+
+### Memory sizes
+The table below shows the current size of the code (as of 6/21/16). The ParseEngine based parser saves considerably on ram usage over the yyparse based parser.
+
+|                   |                                     | Flash   | Ram    | Remaining Ram |
+|-------------------|-------------------------------------|---------|--------|---------------|
+| Total Memory Used | yyParse/Parser                      | 22,608  | 9,272  |               |
+|                   | ParseEngine/Parser                  | 20,420  | 4,468  |               |
+|                   | yyParse/GenString                   | 5,532   | 2,676  |               |
+|                   | yyParse/EU                          | 7,656   | 1,616  |               |
+|                   |                                     |         |        |               |
+|                   | Savings of ParseEngine over yyparse | 2,188   | 4,804  |               |
+|                   |                                     |         |        |               |
+|                   | EU only size                        | 7,656   | 1,616  | 49,148        |
+|                   | Parse Engine Parser + EU size       | 28,076  | 6,084  | 44,680        |
