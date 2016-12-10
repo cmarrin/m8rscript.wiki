@@ -26,9 +26,9 @@ The table below shows the current size of the code (as of 12/10/16). The ParseEn
 | Content Cell  | Content Cell  |
 | Content Cell  | Content Cell  |
 
-|                                     | Flash   | Ram    | Remaining Ram |
+|      Build Option                   | Flash   | Ram    | Remaining Ram |
 |                                     |         |        |(81,920 total) |
-|-------------------------------------|---------|--------|---------------|
+| ----------------------------------- | ------- | ------ | ------------- |
 | Parser + EU                         | 321,765 | 30,440 |  51,480       |
 | EU only                             | 307,657 | 29,892 |  52,028       |
 
