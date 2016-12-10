@@ -19,16 +19,20 @@ MaterScript is written in C++11, which works well with the toolchains I'm using.
 m8rscript is really small. An empty ESP8266 app takes up 217K of flash and 26K of data. I started with a parser written in Bison. The problem is that Bison is table driven. That makes it super fast but those tables have to go into data memory, 11K worth in the current version. It's possible to put those tables into flash, but doing so would require special accessors to align reads to 4 byte boundaries (a flash memory constraint). And adding those to generated code would be difficult and unmaintainable. So I replaced that with a hand coded recursive decent parser, which uses hardly any data storage other than the stack. 
 
 ### Memory sizes
-The table below shows the current size of the code (as of 6/21/16). The ParseEngine based parser saves considerably on ram usage over the yyparse based parser.
+The table below shows the current size of the code (as of 12/10/16). The ParseEngine based parser saves considerably on ram usage over the yyparse based parser.
 
-|                   |                                     | Flash   | Ram    | Remaining Ram |
-|-------------------|-------------------------------------|---------|--------|---------------|
-| Total Memory Used | yyParse/Parser                      | 22,608  | 9,272  |               |
-|                   | ParseEngine/Parser                  | 20,420  | 4,468  |               |
-|                   | yyParse/GenString                   | 5,532   | 2,676  |               |
-|                   | yyParse/EU                          | 7,656   | 1,616  |               |
-|                   |                                     |         |        |               |
-|                   | Savings of ParseEngine over yyparse | 2,188   | 4,804  |               |
-|                   |                                     |         |        |               |
-|                   | EU only size                        | 7,656   | 1,616  | 49,148        |
-|                   | Parse Engine Parser + EU size       | 28,076  | 6,084  | 44,680        |
+|                                     | Flash   | Ram    | Remaining Ram |
+|                                     |         |        |(81,920 total) |
+|-------------------------------------|---------|--------|---------------|
+| Parser + EU                         | 321,765 | 30,440 |  51,480       |
+| EU only                             | 307,657 | 29,892 |  52,028       |
+
+### Performance
+I started with a stack based execution unit. The performance was
+Here are some raw perf numbers
+
+|      Test         | m8rscript | m8rscript | nodemcu | javascript | python |
+|                   |    stack  |    reg    |         |            |        |
+|-------------------|-----------|-----------|---------|------------|--------|
+| timing (1000)     |           |           |         |            |        |
+
