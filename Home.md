@@ -32,5 +32,5 @@ Here are some raw perf numbers
 
 |      Test         | m8rscript (stack) | m8rscript (reg) | nodemcu | javascript | python |
 |-------------------|-------------------|-----------------|---------|------------|--------|
-| timing (1000)     |                   |                 |         |            |        |
-[Timing]
+| timing-mac (1000) |       560         |                 |         |            |        |
+| timing-mac (3000) |       4950        |                 |         |            |        |
