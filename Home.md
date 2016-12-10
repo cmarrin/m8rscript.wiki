@@ -21,11 +21,6 @@ m8rscript is really small. An empty ESP8266 app takes up 217K of flash and 26K o
 ### Memory sizes
 The table below shows the current size of the code (as of 12/10/16). The ParseEngine based parser saves considerably on ram usage over the yyparse based parser.
 
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-
 |      Build Option                   | Flash   | Ram    | Remaining Ram (81,920 total) |
 | ----------------------------------- | ------- | ------ | ------------- |
 | Parser + EU                         | 321,765 | 30,440 |  51,480       |
@@ -35,18 +30,7 @@ The table below shows the current size of the code (as of 12/10/16). The ParseEn
 I started with a stack based execution unit. The performance was
 Here are some raw perf numbers
 
-|      Test         | m8rscript | m8rscript | nodemcu | javascript | python |
-|                   |    stack  |    reg    |         |            |        |
-|-------------------|-----------|-----------|---------|------------|--------|
-| timing (1000)     |           |           |         |            |        |
-
-
-|             |          Grouping           ||
-First Header  | Second Header | Third Header |
- ------------ | :-----------: | -----------: |
-Content       |          *Long Cell*        ||
-Content       |   **Cell**    |         Cell |
-
-New section   |     More      |         Data |
-And more      | With an escaped '\|'         ||  
-[Prototype table]
+|      Test         | m8rscript (stack) | m8rscript (reg) | nodemcu | javascript | python |
+|-------------------|-------------------|-----------------|---------|------------|--------|
+| timing (1000)     |                   |                 |         |            |        |
+[Timing]
