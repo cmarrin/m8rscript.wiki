@@ -37,4 +37,4 @@ Here are some raw perf numbers
 |      Test         | m8rscript (stack) | m8rscript - reg     (first try/optimized) | lua     | javascript | python |
 |-------------------| :---------------: | :-------------: | :-----: | :--------: | :----: |
 | timing-mac (1000) |       560         |        249      |         |            |        |
-| timing-mac (3000) |       4950        |    2084/770     |    296  |            |        |
+| timing-mac (3000) |       4950        |    2084/690     |    296  |            |        |
