@@ -15,6 +15,10 @@ The system comes with a macOS app which is used to write scripts, test them in a
 ### The Basics
 MaterScript is written in C++11, which works well with the toolchains I'm using. It can run on Mac, using the XCode project file, or ESP8266, using the supplied Makefile. It has a separate Parser class which generates a Program object (which will eventually be serializable). And a separate ExecutionUnit which can execute the Program object. You can include one or both, depending on your footprint requirements. And that's the first tradeoff. MaterScript neither has nor depends on built-in source compilation (e.g., eval()). Perhaps I'll add an optional object that will supply this feature, but it will be optional.
 
+### Floating Point Numbers
+
+Because m8rscript uses 8 byte values, floating point numbers are 64 bits wide. And since the ESP8266 doesn't have a floating point unit, they are represented as a fixed point number with a one bit sign, 39 bit integer part and 26 bit fraction. The fraction actually loses 4 bits because they're used to hold the value type. So that leaves 22 bits of fraction. That is enough for a range of around +/-1e11 with 6 decimal digits of fraction.
+
 ### Issues
 m8rscript is really small. An empty ESP8266 app takes up 217K of flash and 26K of data. I started with a parser written in Bison. The problem is that Bison is table driven. That makes it super fast but those tables have to go into data memory, 11K worth in the current version. It's possible to put those tables into flash, but doing so would require special accessors to align reads to 4 byte boundaries (a flash memory constraint). And adding those to generated code would be difficult and unmaintainable. So I replaced that with a hand coded recursive decent parser, which uses hardly any data storage other than the stack. 
 
