@@ -32,9 +32,10 @@ The table below shows the current size of the code (as of 12/10/16). The ParseEn
 
 ### Performance
 I started with a stack based execution unit. The performance was
-Here are some raw perf numbers
+Here are some raw perf numbers. all times in ms
 
 |      Test         | m8rscript (stack) | m8rscript - reg     (first try/optimized) | lua     | javascript | python |
 |-------------------| :---------------: | :-------------: | :-----: | :--------: | :----: |
 | timing-mac (1000) |       560         |        249      |         |            |        |
 | timing-mac (3000) |       4950        |    2084/690     |    296  |            |        |
+| timing-ESP (200)  |                   |    614
