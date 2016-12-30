@@ -22,7 +22,52 @@ Because m8rscript uses 8 byte values, floating point numbers are 64 bits wide. A
 ### Issues
 m8rscript is really small. An empty ESP8266 app takes up 217K of flash and 26K of data. I started with a parser written in Bison. The problem is that Bison is table driven. That makes it super fast but those tables have to go into data memory, 11K worth in the current version. It's possible to put those tables into flash, but doing so would require special accessors to align reads to 4 byte boundaries (a flash memory constraint). And adding those to generated code would be difficult and unmaintainable. So I replaced that with a hand coded recursive decent parser, which uses hardly any data storage other than the stack. 
 
-### Memory sizes
+## Language Choices
+
+m8rscript started with a JavaScript-like language. It is typeless and follows a very JavaScript like syntax. But it is somewhat simplified to make it smaller. There are also several language differences, chosen to solve some of the more confusing and unfortunate design choices made by JavaScript long ago.
+
+### Semicolons
+
+JavaScript allows semicolons to be optional in most places. This was done to make the language simpler in the most common use cases of one statement per line. But it causes several ambiguities and is considered by many to be a poor design choice for the language. So m8rscript requires semicolons at the end of each statement.
+
+### Variables
+
+m8rscript has no implicit variable creation. Attempting to use a variable before it is declared using the `var` statement is an error. This is true for members of Objects as well. To introduce a new member you would write:
+
+`var a = { }; // Create a new empty Object`
+`a.b = 5; // ERROR: b does not exist`
+`var a.b = 5; // Correct: add b to a and set its value to 5.`
+
+Variables have block scope. A `var` statement inside a block makes those variables visible only inside that block.
+
+### Iteration
+
+The iteration form of the for loop (JavaScript's `for...in`) Iterates over a predefined set of values in an object. For Array and objects deriving from Array, the elements are iterated and the value of the iteration variable is the element value. For Object and objects deriving from Object, the properties are iterated and the value of the iteration variable is the property name.
+
+The for loop is written with a colon in place of the in keyword. This C++ style syntax is used to distinguish the iteration behavior. In JavaScript `for...in` iterates overall elements and properties which is distinctly different from m8rscript.
+
+### Switch statements
+
+m8rscript does not use the break keyword to identify the end of a case statement. Each case has a single statement, which can be a block statement. So there is no _fall-through_ in m8rscript. That doesn't mean you can't have multiple cases for a single statement. The following is legal m8rscript:
+
+`switch(a) {`
+    `case 1:`
+    `case 2:`
+        `b = 3;`
+    `case 3:`
+    `case 4: {`
+        `b = 5;`
+        `c = 10;`
+    `}`
+    `case 5: { }`
+    `default: b = 0;`
+`}`
+
+Note in the example above that an empty statement is used to distinguish between multiple cases for a single statement and a case which performs no actions.
+
+The motivation for this break from the "tradition" of C-like languages is because I have found in 40 years of programming not a single case of fall-through which could not have been done more clearly and efficiently using another technique, like a call to an inline function or the use of nested switch statements. But I have had innumerable cases of errors introduced through the omission of a break in a switch case.
+
+## Memory sizes
 The table below shows the current size of the code (as of 12/10/16). The ParseEngine based parser saves considerably on ram usage over the yyparse based parser.
 
 |      Build Option                   |   Flash   |   Ram    | Remaining Ram (81,920 total) |
