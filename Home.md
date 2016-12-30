@@ -34,9 +34,9 @@ JavaScript allows semicolons to be optional in most places. This was done to mak
 
 m8rscript has no implicit variable creation. Attempting to use a variable before it is declared using the `var` statement is an error. This is true for members of Objects as well. To introduce a new member you would write:
 
-`var a = { }; // Create a new empty Object`
-`a.b = 5; // ERROR: b does not exist`
-`var a.b = 5; // Correct: add b to a and set its value to 5.`
+    var a = { }; // Create a new empty Object
+    a.b = 5;     // ERROR: b does not exist
+    var a.b = 5; // Correct: add b to a and set its value to 5.
 
 Variables have block scope. A `var` statement inside a block makes those variables visible only inside that block.
 
@@ -50,18 +50,18 @@ The for loop is written with a colon in place of the in keyword. This C++ style 
 
 m8rscript does not use the break keyword to identify the end of a case statement. Each case has a single statement, which can be a block statement. So there is no _fall-through_ in m8rscript. That doesn't mean you can't have multiple cases for a single statement. The following is legal m8rscript:
 
-`switch(a) {`
-    `case 1:`
-    `case 2:`
-        `b = 3;`
-    `case 3:`
-    `case 4: {`
-        `b = 5;`
-        `c = 10;`
-    `}`
-    `case 5: { }`
-    `default: b = 0;`
-`}`
+    switch(a) {
+        case 1:
+        case 2:
+            b = 3;
+        case 3:
+        case 4: {
+            b = 5;
+            c = 10;
+        }
+        case 5: { }
+        default: b = 0;
+    }
 
 Note in the example above that an empty statement is used to distinguish between multiple cases for a single statement and a case which performs no actions.
 
