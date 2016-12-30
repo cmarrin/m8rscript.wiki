@@ -76,7 +76,8 @@ The table below shows the current size of the code (as of 12/10/16). The ParseEn
 | EU only                             | 307,657 | 29,892 |  52,028       |
 
 ### Performance
-I started with a stack based execution unit. The performance was
+m8rscript started with a stack based execution unit using a threaded dispatcher. Execution time was dominated by stack operations so performance was relatively poor. It was then switched to a register based unit, taking many ideas from the Lua 5 runtime. This resulted in an initial 2.5x speedup. After optimizations to reduce the overhead of accessing registers and constants that improvement went up to 6.5x compared to the stack based interpreter.
+
 Here are some raw perf numbers. all times in ms
 
 |      Test         | m8rscript (stack) | m8rscript - reg     (first try/optimized) | lua     | javascript | python |
