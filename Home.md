@@ -75,7 +75,7 @@ The table below shows the current size of the code (as of 12/10/16). The ParseEn
 | Parser + EU                         | 321,765 | 30,440 |  51,480       |
 | EU only                             | 307,657 | 29,892 |  52,028       |
 
-### Performance
+## Performance
 m8rscript started with a stack based execution unit using a threaded dispatcher. Execution time was dominated by stack operations so performance was relatively poor. It was then switched to a register based unit, taking many ideas from the Lua 5 runtime. This resulted in an initial 2.5x speedup. After optimizations to reduce the overhead of accessing registers and constants that improvement went up to 6.5x compared to the stack based interpreter.
 
 Here are some raw perf numbers. all times in ms
@@ -85,3 +85,20 @@ Here are some raw perf numbers. all times in ms
 | timing-mac (1000) |       560         |     249/85      |         |            |        |
 | timing-mac (3000) |       4950        |    2084/750     |    296  |            |        |
 | timing-ESP (200)  |                   |    871/405
+
+## Debugging
+
+[GDBStub](https://github.com/espressif/esp-gdbstub) is used for source level debugging. If you compile with 
+
+    make clean
+    make DEBUG=1
+
+GDBStub will be automatically compiled in. To run the debugger the `gdb` command from the Espressif SDK is used. The `esp` directory has a `gdbcmds` script to make running the debugger easier. It opens the `.elf` file, sets a log file, and sets the remote target to use the serial port connected to the ESP8266. Note that `/dev/cu.xxx` is used rather than `/dev/tty.xxx`, which is used to upload programming. The latter uses flow control, which the uploader understands, but GDB does not. The former does not use flow control and is required, at least on macOS.
+
+### Invoking the debugger
+
+To invoke the debugger you simple run xtensa-lx106-elf-gdb and pass the gdbcmds file. For instance:
+
+    ~/esp8266/tools/xtensa-lx106-elf/bin/xtensa-lx106-elf-gdb -x gdbcmds
+
+If everything is set up correctly, this will show some gdb spew and then stop in `gdbstub_do_break_breakpoint_addr`, which is the beginning of the program. The hit `c` and m8rscript runs.
